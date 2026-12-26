@@ -1,4 +1,317 @@
-# ADE 技术洞察：从 AI 编程到 Agent 协同研发
+# ADE 是什么？它和 IDE、Claude Code 有什么区别？
+
+> 完整问答归档：保留原回答的通俗解释、案例、对比和示意图。交互式图形转换为 GitHub 可渲染的 Mermaid；产品截图使用官方页面入口，原聊天中的动态图片没有可直接归档的原始文件。
+
+在 AI Coding 的语境下，ADE 通常指 **Agentic Development Environment（智能体开发环境）**，也有产品将其称为 Agent Development Environment。目前行业还没有完全统一的定义。
+
+用大白话来说：
+
+- **IDE：** 给程序员提供一个工作台，程序员自己干活。
+- **Claude Code：** 给程序员配一个 AI 工程师，帮程序员干活。
+- **ADE：** 给程序员提供一个 AI 研发工作环境，可以安排多个 AI 工程师干活、协调任务、验收成果。
+
+它背后的变化是：**从以人为中心的代码开发，逐渐转向以任务和 Agent 为中心的软件研发。**
+
+## 一、用一个实际研发需求来理解
+
+假设你负责一个 Java Spring Boot 流水线平台，现在同时收到四个任务：
+
+- 需求 A：增加流水线质量报表。
+- 需求 B：修复 Kafka 消费异常。
+- 需求 C：补充模块单元测试。
+- 需求 D：更新 LLM Wiki 设计文档。
+
+### 第一代：传统 IDE
+
+人负责执行，工具提供辅助。
+
+```mermaid
+flowchart TD
+ P[程序员] --> IDE[IDEA / VS Code]
+ IDE --> A[需求 A]
+ IDE --> B[需求 B]
+ IDE --> C[需求 C]
+ IDE --> D[需求 D]
+```
+
+你自己分析需求、修改代码、编译、调试、测试，逐个完成任务。
+
+### 第二代：传统 Claude Code
+
+人和 AI 协作执行。
+
+```mermaid
+flowchart TD
+ P[程序员] --> CC[Claude Code Agent]
+ CC --> A[需求 A]
+ CC -. 待处理 .-> B[需求 B]
+ CC -. 待处理 .-> C[需求 C]
+ CC -. 待处理 .-> D[需求 D]
+ classDef active fill:#fff1d6,stroke:#d97706,color:#333
+ class CC,A active
+```
+
+你把需求 A 交给 Claude Code，它自主分析、编码、测试。其他任务可以另开会话，但需要你自己管理。
+
+### 第三代：ADE
+
+人负责管理任务、监督和验收。
+
+```mermaid
+flowchart TD
+ P[程序员] --> ADE[ADE · 任务管理与调度中心]
+ ADE --> A[Claude · 独立工作区]
+ ADE --> B[Codex · 独立工作区]
+ ADE --> C[Claude · 独立工作区]
+ ADE --> D[OpenCode · 独立工作区]
+ A --> A1[需求 A · 开发中]
+ B --> B1[需求 B · 测试中]
+ C --> C1[需求 C · 待验收]
+ D --> D1[需求 D · 已完成]
+ classDef agent fill:#d9f5ef,stroke:#0d9488,color:#333
+ class ADE,A,B,C,D,A1,B1,C1,D1 agent
+```
+
+你同时下发四个任务，四个 Agent 在独立工作区并行执行，你在一个界面查看进度、处理问题、Review 代码并合入。
+
+这就是 ADE 最核心的价值：**不是让一个 AI 写代码更快，而是让一个人能够更方便地管理多个 AI 研发任务。**
+
+## 二、IDE、Claude Code、ADE 的本质区别
+
+| 对比维度 | 传统 IDE | Claude Code CLI | ADE |
+|---|---|---|---|
+| 核心对象 | 文件、代码 | Agent 会话 | 研发任务 |
+| 代表工具 | IDEA、VS Code | Claude Code | Orca、Warp |
+| 谁主要写代码 | 人 | AI | AI |
+| 人的角色 | 开发者 | AI 协作者 | 任务管理者、验收者 |
+| 多任务并行 | 手动切换 | 多会话或子 Agent | 集中管理 |
+| 工作区隔离 | 手动管理 | 支持 Worktree 等 | 通常集成隔离管理 |
+| 任务进度 | 自己记录 | 会话内查看 | 集中可视化 |
+| 多种 Agent | 依赖插件 | 主要是自身体系 | 部分支持混合使用 |
+| 代码验收 | 手动 Review | Agent 辅助 | 集中 Review |
+| 底层模型 | 非必需 | Claude 系列等 | 取决于接入的 Agent |
+
+Claude Code 本身也在支持多 Agent、后台任务、Worktree 等能力。所以 ADE 并不是发明了这些技术，而是将这些能力组织成一个更完整的工作环境。两者的边界正在逐渐模糊。
+
+## 三、目前有哪些 ADE 产品实践？
+
+### 1. Orca：多 Agent 研发工作台
+
+官网及产品界面：[orca.dev](https://orca.dev/)
+
+Orca 是非常典型的 ADE 产品。它不是重新开发一个 Claude Code，而是把已有的 AI Coding 工具整合起来，提供：
+
+- Claude Code、Codex、OpenCode 等多种 Agent 接入。
+- Git Worktree 独立工作区。
+- 多任务并行开发。
+- 统一终端、浏览器和代码工作环境。
+- 手机远程查看和干预 Agent 任务。
+
+它的定位类似于 **AI Coding Agent 的统一管理平台**，可以继续使用已有的 Agent 和订阅。
+
+### 2. Warp：从智能终端演进到 ADE
+
+官网及产品界面：[warp.dev](https://www.warp.dev/)
+
+Warp 在 2025 年 6 月发布 Warp 2.0 时，就提出了 ADE 的概念。
+
+它的演进路线是：
+
+传统终端 → AI 终端 → Agent 执行环境 → 多 Agent 研发平台 → 云端软件工厂。
+
+相比 Orca，Warp 更强调命令执行、研发自动化以及将重复性的研发任务迁移到云端运行。
+
+### 3. 其他同类产品
+
+| 产品 | 主要方向 |
+|---|---|
+| Conductor | 多 Agent 并行工作区 |
+| Emdash | 开源、多 Agent 与任务管理 |
+| OpenChamber | 基于 OpenCode 的 Agent 工作台 |
+| GitKraken Kepler | 从任务计划到 PR 合入的管理 |
+| Cursor | 从 AI IDE 向 Agent 优先的开发环境演进 |
+
+开源项目集合：[Awesome ADE](https://github.com/kyrolabs/awesome-ade)，可以看到 ADE 在桌面端、终端、云端等不同形态上的探索。
+
+## 四、真实的研发落地案例
+
+### 案例 1：移动端开发者使用 Orca 一个月
+
+此前调研记录：2026 年 10 月，开发者 Emmanuel Guerra 分享了自己使用 Orca 一个月的实践经验。
+
+以前，他正在开发一个功能时，突然收到紧急 Bug 修复任务，需要暂存代码、切换分支、修改代码，再切回原来的工作环境。
+
+使用 Orca 后：
+
+- 原来的功能开发不需要中断。
+- 新建独立工作区，让另一个 Agent 修复 Bug。
+- 同时使用模拟器进行验证。
+- 在统一界面管理代码修改、PR 和检查清单。
+
+最终，他将 Orca 作为自己的主要开发环境，但仍然保留 Android Studio 等传统 IDE，用于手动修改和运行主工作区。
+
+他也发现了一些不足，例如 Android 模拟器手动操作体验、部分 Git 操作不够方便。
+
+**实践价值：减少任务切换成本，让多个研发任务同时推进。**
+
+原文标题：My experience using Orca ADE（原文直链仍待核验）。
+
+### 案例 2：Streaver 团队建设并行研发环境
+
+2026 年 8 月，Streaver 软件研发团队公开了他们使用 Orca 的工程实践。
+
+他们发现，多 Agent 并行开发最大的困难并不是 AI 不会写代码，而是研发环境相互冲突。
+
+例如两个 Agent 同时启动服务：
+
+```mermaid
+flowchart LR
+ subgraph Before[改造前]
+  A[Agent A] --> S[共享环境：端口 8080 / 共享数据库]
+  B[Agent B] --> S
+  S --> X[端口冲突、数据污染]
+ end
+ subgraph After[改造后]
+  C[Agent A] --> E[独立环境：8081 / DB_A]
+  D[Agent B] --> F[独立环境：8082 / DB_B]
+  E --> Y[独立运行、互不干扰]
+  F --> Y
+ end
+ classDef bad fill:#fee2e2,stroke:#dc2626,color:#333
+ classDef good fill:#d9f5ef,stroke:#0d9488,color:#333
+ class S,X bad
+ class E,F,Y good
+```
+
+上图中的端口和数据库名称是便于理解的示例。
+
+他们编写了两套自动化脚本：
+
+- 创建工作区时，自动分配端口、创建数据库、构建应用。
+- 销毁工作区时，自动停止服务、清理数据库、释放端口。
+
+真正的 ADE 落地，不只是给 Agent 分配不同的代码目录，还需要提供完整的、可独立运行的研发环境。
+
+**实践价值：让多个 Agent 并行开发和测试的结果真正可信。**
+
+原文：[Why Parallel AI Coding Agents Need Ephemeral Dev Environments](https://streaver.com/insights/blogs/why-parallel-ai-agents-need-disposable-dev-workspaces)
+
+### 案例 3：Claude Code 自身也在向 ADE 演进
+
+此前调研记录提及 Anthropic 推荐同时运行 3～5 个独立的 Claude Code 会话。例如：
+
+```bash
+claude --worktree feature-report
+claude --worktree fix-kafka
+claude --worktree add-unit-test
+```
+
+| 能力 | 作用 |
+|---|---|
+| Worktree | 隔离代码工作区 |
+| Subagents | 将子任务交给其他 Agent |
+| Agent Teams | 多 Agent 分工协作 |
+| Agent View | 集中查看后台任务 |
+| Remote Control | 远程干预任务 |
+| Skills / MCP | 扩展研发专业能力 |
+
+此前回答还提及命令：
+
+```bash
+claude agents
+```
+
+用于进入多 Agent 管理界面，查看正在执行、等待输入和已完成的任务。具体命令和功能以安装版本及官方文档为准。
+
+参考：[Claude Code 官方并行开发指南](https://support.claude.com/en/articles/14554000-claude-code-power-user-tips)、[Agent View 官方文档](https://code.claude.com/docs/en/agent-view)。
+
+**ADE 不一定是独立的新产品，也可能是现有 AI Coding 工具演进出来的一种研发形态。**
+
+上述公开案例主要是个人和团队的实践分享，尚不足以证明 ADE 能普遍带来多少倍的研发效率提升。
+
+## 五、ADE 到底是不是一个套壳？
+
+需要分三个层次来看。
+
+```mermaid
+flowchart BT
+ subgraph Base[底层 Agent 执行能力]
+  C[Claude Code]
+  D[Codex]
+  E[OpenCode]
+ end
+ C --> L1
+ D --> L1
+ E --> L1
+ L1[L1 · 基础级 ADE：多 Agent 会话管理器<br/>统一查看和切换终端] --> L2[L2 · 工程级 ADE：多 Agent 研发工作台<br/>工作区隔离、并行执行、环境初始化、进度管理、Review]
+ L2 --> L3[L3 · 企业级 ADE：AI 研发生产线<br/>需求管理、任务编排、自动测试、质量门禁、CI/CD、权限审计、效能度量]
+```
+
+这是为了方便理解提出的分层，并非行业官方标准。
+
+如果一个 ADE 只是管理多个终端，那么它的确比较接近套壳。
+
+但如果它能解决环境隔离、任务依赖、自动验证、异常恢复、研发质量管控等问题，它的价值就不再只是一个 UI，而是研发基础设施。
+
+## 六、对于企业内部研发平台，有什么启发？
+
+结合 CI/CD 平台、SDD、LLM Wiki、MCP 和 Agent 自验证，ADE 是一个值得关注的方向。
+
+```mermaid
+flowchart TD
+ A[需求 / DTS / Issue] --> B[ADE 研发任务编排中心<br/>任务拆解 · 调度 · 状态 · 人工审批]
+ B --> C[设计 Agent]
+ B --> D[编码 Agent]
+ B --> E[测试 Agent]
+ B --> F[审查 Agent]
+ C --> G[Agent 运行与环境隔离层<br/>Worktree / Container / Sandbox]
+ D --> G
+ E --> G
+ F --> G
+ G --> H[企业知识与工具能力层<br/>LLM Wiki / Skills / MCP / Code Search]
+ H --> I[现有研发基础设施<br/>Git / CI/CD / 构建 / 测试 / 质量门禁]
+```
+
+这里 ADE 不是替代已有的 CI/CD 平台，而是在它上面增加一层 AI 研发任务的执行与管理能力。
+
+传统 CI/CD 解决的是：**代码写完以后，如何自动交付。**
+
+企业级 ADE 可以进一步解决：**从收到需求开始，如何组织 AI 完成设计、编码、测试、验证，再进入交付流程。**
+
+实际落地还需要解决 Agent 执行权限、Token 成本、合并冲突、任务依赖以及人工验收等问题。并行不代表效率一定成倍增长。
+
+## 七、建议如何开展 ADE 试点
+
+对于百人规模的研发团队，不建议一开始就自研一套完整 ADE，而是分阶段验证。
+
+| 阶段 | 建设内容 | 验证目标 |
+|---|---|---|
+| 第一阶段 | Orca + Claude Code | 多任务并行是否有价值 |
+| 第二阶段 | 独立构建、测试环境 | Agent 是否能够自主验证 |
+| 第三阶段 | 接入 LLM Wiki、Skills、MCP | AI 是否理解领域知识 |
+| 第四阶段 | 接入需求系统、CI/CD | 是否形成端到端研发闭环 |
+| 第五阶段 | 质量门禁、权限、效能度量 | 是否具备规模化推广条件 |
+
+试点过程中，重点观察需求交付周期、人工干预次数、任务一次验收通过率、单任务 Token 成本，而不是单纯统计 AI 生成了多少行代码。
+
+## 八、一句话总结
+
+如果把软件研发比作工厂：
+
+- **IDE 是生产工具。**
+- **Claude Code 是智能工人。**
+- **ADE 是智能生产车间。**
+- **企业级 ADE + CI/CD 是智能软件工厂。**
+
+ADE 真正值得关注的不是它的界面，也不是它能同时打开多少个 Agent，而是它有机会将软件研发从**个人 AI 辅助编程**推进到**多 Agent 协同的工程化研发**。
+
+---
+
+# 附录：仓库已有的扩展技术洞察
+
+以下保留更新前仓库中的完整内容，包括 Harness Engineering、安全治理、协作模式及投入产出分析。
+
+## ADE 技术洞察：从 AI 编程到 Agent 协同研发
 
 整理日期：2026-12-26
 
